@@ -40,10 +40,12 @@ class _AddNoteDialogState extends State<AddNoteDialog> {
         mainAxisSize: MainAxisSize.min,
         children: [
           TextField(
+            key: const Key('noteTitleInput'), // ← добавь
             controller: _titleCtrl,
             decoration: const InputDecoration(labelText: 'Заголовок'),
           ),
           TextField(
+            key: const Key('noteContentInput'), // ← добавь
             controller: _contentCtrl,
             decoration: const InputDecoration(labelText: 'Содержание'),
             maxLines: 3,
@@ -52,6 +54,7 @@ class _AddNoteDialogState extends State<AddNoteDialog> {
       ),
       actions: [
         TextButton(
+          key: const Key('saveNoteButton'),
           onPressed: () => Navigator.pop(context),
           child: const Text('Отмена'),
         ),

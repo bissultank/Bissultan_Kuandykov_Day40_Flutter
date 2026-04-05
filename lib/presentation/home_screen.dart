@@ -97,6 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemBuilder: (context, index) {
                     final note = _notes[index];
                     return Card(
+                      key: ValueKey(note.id),
                       margin: const EdgeInsets.only(bottom: 12),
                       child: ListTile(
                         contentPadding: const EdgeInsets.all(16),
@@ -113,6 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                 ),
       floatingActionButton: FloatingActionButton(
+        key: const Key('addNoteButton'),
         onPressed: _addNote,
         child: const Icon(Icons.add),
       ),
